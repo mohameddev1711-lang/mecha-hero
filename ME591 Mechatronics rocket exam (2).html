@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ME591 Mechatronics rocket exam</title>
+<meta name="claude:search" content="A mock exam for a mechatronics course with multiple-answer questions on actuators, motors, drivers, batteries, PID control and sensors. Answer or mark I don't know, then get red, yellow and green topic ratings and a revision list.">
+<style>
+:root{box-sizing:border-box;--bg:#eef2f4;--card:#fff;--ink:#14283a;--mut:#566a7a;--line:#c5d2da;--acc:#1b5fc1;--g:#147a46;--y:#9a6700;--r:#b8322a;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c27;--card:#172837;--ink:#e5eef4;--mut:#9db0bf;--line:#33495b;--acc:#7db2ff;--g:#5fd398;--y:#f0bd4f;--r:#ff8b80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c27;--card:#172837;--ink:#e5eef4;--mut:#9db0bf;--line:#33495b;--acc:#7db2ff;--g:#5fd398;--y:#f0bd4f;--r:#ff8b80;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.2rem;margin:32px 0 10px}
+section{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}
+section p{margin:6px 0}.m{color:var(--mut);font-size:.9rem}
+label{display:flex;gap:10px;padding:9px;border:1px solid var(--line);border-radius:5px;margin:6px 0;cursor:pointer}
+label:has(:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+label.ok{border-color:var(--g)}label.no{border-color:var(--r)}
+button{font:inherit;padding:11px 18px;border-radius:5px;border:1px solid var(--acc);background:var(--acc);color:var(--card);cursor:pointer}
+.green{border-left-color:var(--g)}.yellow{border-left-color:var(--y)}.red{border-left-color:var(--r)}
+b.green{color:var(--g)}b.yellow{color:var(--y)}b.red{color:var(--r)}
+#sky{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:#111c44;color:#fff;border-radius:8px;padding:8px 12px}
+#track{position:relative;height:66px;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/37px 29px}
+#ship{position:absolute;top:5px;left:0;width:84px;transition:left 1s cubic-bezier(.3,1.4,.5,1)}
+@media(prefers-reduced-motion:reduce){#ship{transition:none}}
+html,body{height:100%}
+:root:root{--bg:#090f2b;--card:#151e47;--ink:#eef2ff;--mut:#a9b4dc;--line:#3a4780;--acc:#7db2ff;--g:#5fe39c;--y:#ffc94d;--r:#ff8b87;color-scheme:dark}
+body{background:radial-gradient(#fff8 1px,transparent 1.5px) 0 0/61px 53px,linear-gradient(#090f2b,#1d1450) fixed;overflow-x:hidden}
+main{max-width:860px;min-height:100%;display:flex;flex-direction:column;padding-bottom:20px}
+#f{flex:1;display:flex;flex-direction:column;justify-content:center}
+#f section{background:none;border:0;padding:0}
+#q{font-size:clamp(1.4rem,4.5vw,2.3rem);line-height:1.25;text-align:center;font-weight:700}
+#f .m{text-align:center}
+#f label{background:var(--card);border-width:2px;padding:14px;animation:in .45s both}
+#f label.ok{border-color:var(--g)}#f label.no{border-color:var(--r)}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+#go{width:100%;padding:16px;font-weight:700}
+#fx{position:fixed;inset:0;z-index:20;overflow:hidden;background:#090f2bf2;display:none;place-items:center;cursor:pointer}
+#fx>*{position:absolute}
+#fx h2{top:14%;width:100%;text-align:center;font-size:clamp(2rem,9vw,4rem);margin:0;padding:0 12px}
+#fx svg{width:min(60vw,320px);z-index:2}
+@media(prefers-reduced-motion:reduce){#f label{animation:none}}
+nav{display:flex;gap:8px;margin:10px 0}nav button{flex:1;padding:9px;background:var(--card);color:var(--ink)}nav button[aria-pressed=true]{background:var(--acc);color:#090f2b}
+select,textarea{font:inherit;width:100%;padding:10px;margin:6px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:3px 0}.bar i{display:block;height:100%}
+#view>button,.row button{margin-top:6px}
+</style></head><body><main>
+<h1>Mechatronics rocket exam</h1>
+<p class="m" id="intro">Pick every correct option (there may be none), then check. Fully right flies 100 km, plus a streak bonus up to 60. Partly right (no wrong picks) flies 40, a wrong pick 10, “I don’t know” 0. You have 40 seconds per question.</p>
+<nav><button data-v="quiz" aria-pressed="true">Quiz</button><button data-v="cards">Flashcards</button><button data-v="stats">Analytics</button></nav>
+<div id="quiz" style="display:contents"><div id="sky"><div id="hud" aria-live="polite"></div><div id="clock" role="timer" style="font-size:1.6rem;font-weight:700;text-align:center"></div><div id="track"><svg id="ship" viewBox="0 0 84 56" role="img" aria-label="Alien riding a rocket"><path d="M16 36L0 42l16 7z" fill="#ffb02e"/><path d="M16 32h44q18 2 22 11-4 8-22 10H16z" fill="#e8eef8"/><path d="M20 32L12 22h18l6 10z" fill="#ff5d6c"/><ellipse cx="46" cy="30" rx="8" ry="9" fill="#5fd36a"/><ellipse cx="47" cy="15" rx="14" ry="11" fill="#7ee884"/><ellipse cx="43" cy="15" rx="3" ry="5" fill="#111c44"/><ellipse cx="54" cy="15" rx="3" ry="5" fill="#111c44"/><circle cx="66" cy="43" r="4" fill="#4aa8ff"/></svg></div><div id="badges"></div></div>
+<div id="f"></div><button id="go"></button><div id="res"></div></div><div id="view" hidden></div>
+<section id="gen"><b>Generate more questions</b><select id="gt" aria-label="Chapter"></select><button id="gb">Generate 5 questions</button><p class="m" id="gm" aria-live="polite">Claude writes them, so check anything surprising against your notes.</p></section>
+</main><div id="fx" role="status"></div><script>
+const T=["Systems and applications","Actuators","DC and PMDC motors","Drivers, PWM and servo","BLDC and batteries","Stepper motors","PID control","Sensors"];
+// topic, question, options, correct, explanation, common mix-up
+const Q=[
+[0,"A car turning left starts to understeer. What helps?",["Reducing speed","Braking the left (inner) rear wheel","Braking the right (outer) front wheel","Accelerating harder"],"01","Understeer: front grip is lost, so brake the inner rear wheel.","Understeer → inner rear. Oversteer → outer front."],
+[0,"Which statements are correct?",["ABS stops wheels locking under braking","EBD shares brake force according to wheel load","TCS brakes a slipping wheel","RSC relies on inertial (IMU) measurements"],"0123","All four match their systems.","ABS = locking while braking. TCS = spinning or slipping under drive. EBD = load sharing."],
+[1,"Which of these are fluid-powered actuators?",["Solenoid","Voice coil","Piezoelectric stack","Stepper motor"],"","Fluid actuators are hydraulic (liquid) or pneumatic (compressed gas). All four listed are electrically driven.","The notes put piezoelectrics under “others” (active materials), not fluid."],
+[1,"A toaster runs for a set time, however brown the bread gets. This is:",["Closed loop, because it has a timer","Open loop","A system whose output does not affect the control action","A servo system"],"12","No measurement of the output means open loop.","A timer is not feedback."],
+[2,"A PMDC motor’s load increases at constant voltage. What happens?",["Speed falls","Back EMF falls","Current rises","Back EMF rises"],"012","E = Ke·ω falls with speed, so I = (V − E)/R rises.","Back EMF follows speed, not torque."],
+[2,"No-load: 1000 rpm, 100 mA. Stall: 1 N·m, 250 mA. Lines are linear. At 0.2 N·m:",["Speed is 800 rpm","Current is 130 mA","Current is 50 mA","Speed is 200 rpm"],"01","ω = 1000(1−0.2) = 800 rpm. I = 100 + 150×0.2 = 130 mA.","Current starts at the no-load value, not zero."],
+[2,"Maximum mechanical power of an ideal PMDC motor occurs at:",["Stall","No-load speed","Half the stall torque","Half the no-load speed"],"23","On a linear torque–speed line both happen at the same point.","P = Tω is zero at both stall and no load."],
+[2,"Which describe a series DC motor rather than a shunt motor?",["High starting torque","Nearly constant speed under load","Field winding parallel to the armature","Speed drops sharply with load"],"03","Series: field in line with armature. Shunt: field in parallel, steady speed.","Series = strong start. Shunt = steady speed."],
+[3,"A 12 V supply is switched with PWM: 3 ms on, 1 ms off. Ignoring losses:",["Duty cycle is 75%","Average voltage is 9 V","Frequency is 250 Hz","Duty cycle is 300%"],"012","Period 4 ms, so duty 3/4, average 9 V, f = 250 Hz.","Duty = on time ÷ whole period, not on ÷ off."],
+[3,"Why put a flyback diode across a DC motor driven one way?",["To raise the motor speed","To reverse direction","To give inductive current a path at switch-off","To limit the voltage spike"],"23","It protects the switch from the inductive kick.","Reversing needs an H-bridge, not a diode."],
+[3,"Which are true of a standard hobby servo?",["It uses position feedback","It contains a gearbox","Pulse width sets the target angle","A potentiometer senses the output shaft"],"0123","It is a small closed-loop system.","For a servo, pulse width commands position, not speed."],
+[4,"A 920 kV BLDC motor on a 3S LiPo (3.7 V per cell), no load:",["About 10,200 rpm","Draws 920 kV of voltage","About 2,760 rpm","About 920 rpm"],"0","920 × 11.1 = 10,212 rpm.","kV here means rpm per volt, not kilovolts."],
+[4,"A 2200 mAh, 25C battery can supply continuously at most:",["25 A","55 A","2.2 A","550 A"],"1","25 × 2.2 Ah = 55 A.","Convert mAh to Ah first."],
+[4,"During discharge of a lithium-ion cell:",["Li⁺ ions move from anode to cathode","The anode is usually graphite","The cathode is usually a lithium metal oxide","Electrons flow through the electrolyte"],"012","Ions cross the electrolyte; electrons go through the external circuit.","Your notes swap the electrodes and reverse the ion direction."],
+[4,"Compared with an inrunner of similar size, an outrunner usually:",["Has the magnets spinning outside the stator","Gives more torque","Reaches higher rpm","Needs brushes"],"01","The larger magnet radius favours torque.","Inrunner = rpm. Outrunner = torque."],
+[5,"A stepper has 2 phases and 50 rotor teeth (pole pairs). Which are true?",["Full step is 1.8°","Half step is 0.9°","200 full steps per revolution","Full step is 3.6°"],"012","α = 360/(2·50·2) = 1.8°.","p counts rotor pole pairs, m counts phases."],
+[5,"A 7.5° stepper gets 70 steps CW then 10 CCW from 0°. Final position (CW):",["450°","90°","One and a quarter turns from the start","60°"],"012","60 net steps × 7.5° = 450°, which sits at 90°.","Subtract the reverse steps before converting."],
+[5,"Which are true of stepper torque?",["Detent torque exists with power off","Holding torque needs energised windings","The motor can start at any point under the pull-out curve","A stalled open-loop stepper reports lost steps itself"],"01","Starting is limited to the pull-in region. Open loop cannot detect lost steps.","Also: a stepper holding still does draw current and heat up, despite what the notes say."],
+[5,"A variable reluctance stepper has:",["A permanent magnet rotor","Permanent magnets in the stator","Zero need for winding current","A rotor of 50 magnets"],"","It has a toothed soft-iron rotor and wound stator poles, with no permanent magnet.","Your notes list a permanent magnet stator for this type. That is wrong."],
+[6,"A car settles with a constant offset from the line. Which term mainly removes it?",["Integral","Derivative","Bang-bang","Lower proportional gain"],"0","Integral accumulates the error until the offset is gone.","I fixes offset; D damps oscillation."],
+[6,"Raising Kd moderately in a well-behaved loop tends to:",["Reduce overshoot","Reduce oscillation","Remove steady-state error","Amplify sensor noise"],"013","D reacts to the rate of change, which also magnifies noise.","D does not remove a constant offset."],
+[6,"Error is 4, error rate −2, accumulated error 5. Kp=2, Ki=0.4, Kd=1. Output:",["8","10","14","6"],"0","2×4 + 0.4×5 + 1×(−2) = 8.","Keep the sign of the error rate."],
+[7,"Which sensors can measure temperature?",["Thermocouple","LVDT","Infrared sensor","Strain gauge load cell"],"02","Thermocouples are contact; infrared can be contactless.","LVDT measures linear position."],
+[7,"Which are true of position sensors?",["An LVDT measures linear displacement","Encoders can be optical or magnetic","An incremental encoder keeps absolute position after power loss","An ultrasonic sensor estimates distance from echo time"],"013","Incremental encoders need homing; absolute encoders do not.","Incremental counts changes; absolute reports position."]];
+// reasons for each wrong option, in option order
+const W=[
+["The outer front wheel is the fix for oversteer. You likely swapped the two cases.","More power asks even more grip from tyres that are already sliding."],
+[],
+["A solenoid is an electromagnet pulling a plunger. Its straight-line push can feel like a pneumatic cylinder.","A voice coil is a coil in a magnetic field, so it is electric.","Piezo materials deform under voltage. They are in the “others” group, not fluid.","A stepper is an electric motor."],
+["A timer only counts time. It never measures the toast, so no loop is closed. Confused with: any automatic device.","A servo measures its output and corrects it. This toaster does neither."],
+["Back EMF is proportional to speed, so it falls. You may have linked it to load or torque, which raise current instead."],
+["50 mA comes from 0.2 × 250, which ignores the 100 mA no-load current.","200 rpm is the drop in speed, not the speed that is left."],
+["At stall torque is highest but speed is zero, so power is zero.","At no load speed is highest but torque is zero, so power is zero."],
+["Steady speed is the shunt motor’s trait.","A parallel field is what “shunt” means."],
+["300% is on ÷ off. Duty is on ÷ the whole period."],
+["A diode cannot add energy. Speed is set by voltage or PWM duty.","Reversing needs an H-bridge. You may be mixing up the diode with the bridge."],
+[],
+["kV is a motor constant in rpm per volt, not kilovolts.","2,760 rpm uses one cell (3.7 V). 3S means three cells in series.","920 rpm is the speed for 1 V only."],
+["25 is the C rating alone; multiply it by capacity in Ah.","2.2 A is the 1C current.","550 A has a unit or factor slip. 2200 mAh is 2.2 Ah."],
+["The electrolyte passes ions only. Electrons use the outside circuit. Confused with: ion flow."],
+["Higher rpm is the usual inrunner trait.","Both are brushless. Confused with: brushed DC motors."],
+["3.6° leaves out the factor 2 in 360 ÷ (2·p·m)."],
+["60° confuses the 60 net steps with degrees."],
+["The area up to pull-out includes the slew range, which needs a gradual ramp. Starting is only inside pull-in.","Open loop has no sensor, so it cannot know. Confused with: a closed-loop servo."],
+["That describes a permanent magnet stepper.","The stator has windings only. Your notes state otherwise, wrongly.","It only turns, or holds, when windings are energised.","50 teeth on a magnetised rotor describes a hybrid stepper."],
+["D responds to change. A constant offset does not change, so D gives nothing.","Bang-bang only switches between extremes and keeps oscillating.","Lower P usually makes the offset larger."],
+["Removing steady-state error is the integral term’s job."],
+["10 leaves out the derivative term.","14 comes from a sign or Ki slip. Work out each term: 8, +2, −2.","6 leaves out the integral term."],
+["An LVDT measures linear position. Confused with: its coils and core resemble other transducers.","A strain gauge load cell measures force. Temperature disturbs it, but it is not the thing measured."],
+["Incremental encoders only count pulses, so position is lost. Confused with: absolute encoders."]];
+const $=id=>document.getElementById(id);
+const M=[[200,"☁️ Cloud hopper"],[600,"🛰️ Orbit cadet"],[1200,"🌕 Moon lander"],[2000,"🔴 Mars ranger"],[3000,"🪐 Saturn legend"]];
+let i,km,streak,opts,answered,log,tick,best=0;
+let left=40;function timer(sec=40){clearInterval(tick);const end=Date.now()+sec*1000,c=document.getElementById('clock');
+const show=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));left=s;c.textContent=s?`⏱ ${s}s`:'⏱ Time’s up';c.style.color=s>10?'#fff':'#ff8b87';
+if(!s){clearInterval(tick);const f=document.getElementById('f');if(!f.querySelector('input:checked'))f.querySelector('input[value=x]').checked=true;check()}};
+tick=setInterval(show,250);show()}
+try{best=+localStorage.getItem('best')||0}catch(e){}
+const right=q=>q[3]?q[3].split(''):['n'];
+function hud(msg=''){
+$('hud').textContent=`${km} km · streak ${streak} · best ${best} km ${msg}`;
+$('ship').style.left=`calc((100% - 84px) * ${Math.min(km/3720,1)})`;
+const next=M.find(m=>km<m[0]);
+$('badges').textContent=(M.filter(m=>km>=m[0]).map(m=>m[1]).join('  ')||'No badges yet.')+(next?`  Next: ${next[1]} at ${next[0]} km`:'')}
+let deck=[];function start(){deck=Q.slice();i=km=streak=0;log=[];$('res').innerHTML='';hud();ask()}
+function ask(){answered=false;const q=deck[i];
+opts=q[2].map((t,j)=>[t,String(j)]).sort(()=>Math.random()-.5).concat([["None of these","n"],["I don’t know","x"]]);
+$('f').innerHTML=`<section id="c"><p class="m">${T[q[0]]} · question ${i+1} of ${deck.length}</p><p id="q">${q[1]}</p>${opts.map(([t,v],n)=>`<label style="animation-delay:${1.2+n*.12}s"><input type="checkbox" value="${v}"><span>${t}</span></label>`).join('')}<div id="fb" aria-live="polite"></div></section>`;
+$('go').textContent='Launch my answer';$('go').hidden=false;$('intro').hidden=i>0;scrollTo(0,0);timer()}
+$('f').onchange=e=>{const c=e.target,solo=v=>v=='n'||v=='x';
+if(c.checked)$('f').querySelectorAll('input').forEach(x=>{if(x!=c&&(solo(c.value)||solo(x.value)))x.checked=false})};
+function check(){
+const q=deck[i],boxes=[...$('f').querySelectorAll('input')],p=boxes.filter(x=>x.checked).map(x=>x.value);
+if(!p.length){$('fb').textContent='Choose an option first.';return}
+clearInterval(tick);
+const R=right(q),idk=p[0]=='x',hit=p.filter(v=>R.includes(v)).length,bad=p.length-hit;
+const pts=hit==R.length&&!bad?1:(!bad&&hit?.5:0),state=pts==1?'green':pts?'yellow':'red';
+streak=pts==1?streak+1:0;
+const d=pts==1?100+Math.min(streak-1,3)*20:pts?40:idk?0:10;
+km+=d;if(km>best){best=km;try{localStorage.setItem('best',best)}catch(e){}}
+log.push({t:q[0],pts,idk,mix:q[5]});answered=true;rec('quiz',q[0],pts);
+const wrong=q[2].map((t,j)=>String(j)).filter(v=>!R.includes(v));
+const why=[];
+boxes.forEach(x=>{x.disabled=true;const v=x.value,ok=R.includes(v);
+if(ok){x.parentNode.className='ok';x.nextElementSibling.textContent+=x.checked?' ✓ correct':' ✓ correct, you missed it'}
+else if(x.checked&&v!='x'){x.parentNode.className='no';x.nextElementSibling.textContent+=' ✗ wrong';
+why.push(v=='n'?'<b>None of these:</b> at least one option is correct. See the ticks above.':`<b>${q[2][v]}:</b> ${W[i][wrong.indexOf(v)]}`)}});
+$('go').hidden=true;
+const reveal=()=>{hud(`(+${d})`);
+$('fb').innerHTML=`<p><b class="${state}">${idk?'Marked for revision.':pts==1?'Correct!':pts?'Partly correct.':'Not this time.'}</b></p>${why.map(w=>`<p>${w}</p>`).join('')}<p><b>Why:</b> ${q[4]}</p>${pts<1?`<p><b>Easy to mix up:</b> ${q[5]}</p>`:''}`;
+$('go').textContent=i<deck.length-1?'Next question':'See my results';$('go').hidden=false;$('fb').scrollIntoView({block:'center'})};
+play(idk?'idk':state,d,reveal)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function play(kind,d,done){
+const fx=$('fx'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const [title,col]={green:['Perfect burn!','--g'],yellow:['Engine sputtering','--y'],red:['Crash landing!','--r'],idk:['Drifting in space','--mut']}[kind];
+fx.innerHTML=`<h2 style="color:var(${col})">${title}<br><small>+${d} km</small></h2>`;fx.style.display='grid';
+const ship=$('ship').cloneNode(true);ship.removeAttribute('id');fx.append(ship);
+const bits=(chars,n,from,to,ms)=>{for(let k=0;k<n;k++){const e=document.createElement('span');e.textContent=chars[k%chars.length];e.style.cssText=`left:0;top:0;font-size:${rnd(16,38)}px`;fx.append(e);
+const a=from(),b=to(a);e.animate([{transform:`translate(${a[0]}px,${a[1]}px)`,opacity:0},{opacity:1,offset:.2},{transform:`translate(${b[0]}px,${b[1]}px) rotate(${rnd(-360,360)}deg)`,opacity:0}],{duration:rnd(ms*.6,ms),delay:rnd(0,900),fill:'both'})}};
+const W2=innerWidth,H=innerHeight,T2=(x,y,r,z=1)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`});
+if(!still){
+if(kind=='green'){ship.animate([T2(-W2/2,H/2,-45,.6),T2(0,0,-45,1.3),T2(0,0,315,1.3),T2(W2,-H,315,.5)],{duration:2600,fill:'both',easing:'ease-in-out'});
+bits(['⭐','✨','🎉','💫'],60,()=>[rnd(0,W2),-40],a=>[a[0]-120,H],1600)}
+else if(kind=='yellow'){ship.animate([T2(-W2/2,H/3,-20),T2(-60,0,-30),T2(-30,40,10),T2(0,-20,-25),T2(30,50,15),T2(60,20,-10)],{duration:2600,fill:'both'});
+bits(['💨','⚙️','💨'],25,()=>[W2/2-80,H/2],a=>[a[0]-rnd(50,300),a[1]+rnd(-60,200)],1500)}
+else if(kind=='red'){ship.animate([T2(0,-H/2,20),T2(30,-40,400),T2(0,H/4,900,1.2)],{duration:1400,fill:'both',easing:'ease-in'});
+setTimeout(()=>{bits(['💥','🔥','🔩','💨'],45,()=>[W2/2,H*.7],()=>[rnd(-50,W2),rnd(H*.2,H)],1300);
+fx.animate([{background:'#b8322a'},{background:'#090f2bf2'}],600);
+fx.animate([0,-18,16,-12,9,-5,0].map(x=>T2(x,-x/2,0)),500)},1300)}
+else{ship.animate([T2(-W2/3,40,0),T2(0,-30,180),T2(W2/3,20,360)],{duration:2800,fill:'both'});bits(['❔','🌑','✨'],18,()=>[rnd(0,W2),rnd(0,H)],a=>[a[0]+60,a[1]-60],2400)}}
+let over=false;const end=()=>{if(over)return;over=true;fx.style.display='none';fx.innerHTML='';done()};
+const t=setTimeout(end,still?1200:3000);fx.onclick=()=>{clearTimeout(t);end()}}
+function results(){
+D.flights.push(Math.round(100*log.reduce((n,l)=>n+l.pts,0)/deck.length));save();
+const S=T.map((name,k)=>{const a=log.filter(l=>l.t==k),s=a.reduce((n,l)=>n+l.pts,0),u=a.filter(l=>l.idk).length;
+if(!a.length)return{name,s,n:0,u,c:'yellow'};
+return{name,s,n:a.length,u,c:s/a.length>=.8&&!u?'green':s/a.length>=.5?'yellow':'red'}});
+const mix=log.filter(l=>l.pts<1).map(l=>`<li>${l.mix}</li>`).join('');
+$('f').innerHTML='';scrollTo(0,0);
+$('res').innerHTML=`<h2>You flew ${km} km and scored ${log.reduce((n,l)=>n+l.pts,0)} / ${deck.length}</h2>`+S.map(t=>`<section class="${t.c}"><b class="${t.c}">${{green:'Green: solid',yellow:'Yellow: review',red:'Red: study again'}[t.c]}</b><br>${t.name}: ${t.s}/${t.n}${t.u?`, ${t.u} “I don’t know”`:''}</section>`).join('')+`<h2>Marked for revision</h2><p>${S.filter(t=>t.u).map(t=>t.name).join(', ')||'Nothing marked.'}</p><h2>Points you may have mixed up</h2>${mix?`<ul>${mix}</ul>`:'<p>None. A perfect flight.</p>'}`;
+$('go').textContent='Fly again'}
+$('go').onclick=()=>{if(i>=deck.length)start();else if(!answered)check();else if(++i<deck.length){ask();$('c').scrollIntoView({block:'center'})}else results()};
+
+let D={quiz:{},cards:{},flights:[],extra:[]};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('me591')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('me591',JSON.stringify(D))}catch(e){}}
+function rec(kind,t,pts){const a=D[kind][t]||(D[kind][t]=[0,0]);a[0]+=pts;a[1]++;save()}
+const add=x=>{Q.push(x.q);W.push(x.w)};D.extra.forEach(add);
+const opt=a=>T.map((n,k)=>`<option value="${k}">${n}</option>`).join('');
+$('gt').innerHTML=opt();
+// flashcards
+const PID='u = Kp·e + Ki·∫e dt + Kd·(de/dt)';
+const H=['Which axle has lost grip? Picture how braking one wheel twists the car about its centre.',
+'Spell out each acronym, then picture the situation in which it would act.',
+'A fluid actuator needs a working medium. What actually pushes in each device?',
+'Ask whether the result is measured and fed back to change what the machine does.',
+'V = E + I·R and E = Ke·ω. Start with what extra load does to ω.',
+'ω = ω₀(1 − T/Ts) and I = I₀ + (Is − I₀)·T/Ts, where Ts is stall torque and Is stall current.',
+'P = T·ω with ω = ω₀(1 − T/Ts). Test P at different points along the line.',
+'Sketch both circuits. Does the field carry the armature current? T ∝ Φ·Ia.',
+'D = t_on / (t_on + t_off), V_avg = D·Vs, f = 1 / period.',
+'v = L·(di/dt). What happens to v if the current is cut suddenly?',
+'Picture what is inside the case and what the control signal tells it.',
+'rpm ≈ kV × V, and V = number of cells in series × cell voltage.',
+'I_max = C rating × capacity in Ah (1 Ah = 1000 mAh).',
+'The cell is powering a load. Trace the path inside the cell and the path outside it separately.',
+'T = F × r. Compare where the force acts in each design.',
+'Step angle α = 360° / (2·p·m). Steps per revolution = 360° / α.',
+'Angle = (CW steps − CCW steps) × step angle. A full turn is 360°.',
+'Check which torques need current, and compare the pull-in and pull-out regions.',
+'Think about what “reluctance” means and what the rotor must be made of to use it.',
+PID+'. Which term keeps changing while a constant error remains?',
+PID+'. Look at what the Kd term responds to.',
+PID+'. Substitute each value and keep its sign.',
+'For each device, name the physical quantity it actually responds to.',
+'For each sensor, ask what signal it gives and what it remembers when power is cut.'];
+const TH=['Think about what is measured and what is acted on.','Identify the energy source.','V = E + I·R, E = Ke·ω, T = Kt·I, P = T·ω','D = t_on / period, V_avg = D·Vs, f = 1 / period','rpm ≈ kV × V, I_max = C × Ah','α = 360° / (2·p·m)',PID,'Name the quantity each sensor responds to.'];
+let ft='all',pile=[],fc;
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+function cards(){pile=shuffle(Q.filter(q=>ft=='all'||q[0]==ft));card()}
+function card(){fc=pile.pop();
+$('view').innerHTML=`<select id="ft" aria-label="Chapter"><option value="all">All chapters</option>${opt()}</select>`+(fc?`<section><p class="m">${T[fc[0]]} · ${pile.length+1} left</p><p><b>${fc[1]}</b></p><ul>${fc[2].map(o=>`<li>${o}</li>`).join('')}</ul><button id="hb">Show hint</button><p id="hint" hidden></p><textarea id="ans" rows="4" placeholder="Write what you think the answer is" aria-label="Your answer"></textarea><button id="flip">Flip card</button><div id="back"></div></section>`:'<section><p>Deck finished.</p><button id="again">Shuffle again</button></section>');
+$('ft').value=ft;$('ft').onchange=e=>{ft=e.target.value;cards()};
+if(!fc){$('again').onclick=cards;return}
+$('hb').onclick=()=>{const n=Q.indexOf(fc);$('hint').innerHTML='<b>Hint:</b> '+(H[n]||fc[6]||TH[fc[0]]);$('hint').hidden=false;$('hb').hidden=true};
+$('flip').onclick=()=>{$('flip').hidden=true;$('ans').readOnly=true;const c=right(fc);
+$('back').innerHTML=`<p><b>Correct answer:</b></p><ul>${c.map(v=>`<li>${v=='n'?'None of the listed options':fc[2][v]}</li>`).join('')}</ul><p><b>Why:</b> ${fc[4]}</p><p class="m">Compare with what you wrote, then mark yourself.</p><div class="row"><button id="y">I got it</button><button id="h">Partly</button><button id="no">Missed it</button></div>`;
+[['y',1],['h',.5],['no',0]].forEach(([id,p])=>$(id).onclick=()=>{rec('cards',fc[0],p);card()})}}
+// analytics
+const colour=p=>p>=80?'var(--g)':p>=50?'var(--y)':'var(--r)';
+function bar(label,a){if(!a)return`<p class="m">${label}: not tried yet</p>`;const p=Math.round(100*a[0]/a[1]);return`<p class="m">${label}: ${p}% (${a[0]} of ${a[1]})</p><div class="bar"><i style="width:${p}%;background:${colour(p)}"></i></div>`}
+function graph(){const f=D.flights.slice(-15);if(!f.length)return'<p class="m">Finish a flight to see your scores here.</p>';
+const x=k=>f.length<2?200:40+k*340/(f.length-1),y=p=>130-p*1.1;
+return`<svg viewBox="0 0 400 150" width="100%" role="img" aria-label="Flight scores: ${f.join(', ')} percent">${[0,50,100].map(p=>`<path d="M36 ${y(p)}H390" stroke="var(--line)"/><text x="0" y="${y(p)+4}" fill="var(--mut)" font-size="11">${p}%</text>`).join('')}<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${f.map((p,k)=>x(k)+','+y(p)).join(' ')}"/>${f.map((p,k)=>`<circle cx="${x(k)}" cy="${y(p)}" r="4" fill="var(--acc)"><title>${p}%</title></circle>`).join('')}</svg>`}
+function stats(){$('view').innerHTML=`<h2>Score per flight (last 15)</h2><section>${graph()}</section><h2>By chapter</h2>${T.map((n,k)=>`<section><b>${n}</b>${bar('Quiz',D.quiz[k])}${bar('Flashcards (self-marked)',D.cards[k])}</section>`).join('')}<button id="rs">Reset stats</button>`;
+$('rs').onclick=e=>{if(e.target.dataset.sure){D.quiz={};D.cards={};D.flights=[];save();stats()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to erase stats'}}}
+// switching views pauses the quiz clock
+let view='quiz';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==view)return;
+if(view=='quiz')clearInterval(tick);view=v;
+document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+$('quiz').style.display=v=='quiz'?'contents':'none';$('view').hidden=v=='quiz';
+if(v=='cards')cards();else if(v=='stats')stats();else if(!answered&&i<deck.length)timer(left)});
+// question generator
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+(async()=>{let sample=null;try{sample=await window.claude?.use('sample')}catch(e){}
+if(!sample){$('gb').disabled=true;$('gm').textContent='Generating works only on the published page opened in Claude.';return}
+$('gb').onclick=async()=>{const t=+$('gt').value;$('gb').disabled=true;$('gm').textContent='Writing questions…';
+try{const res=await sample.json(`Write 5 new university mechatronics multiple-answer questions on "${T[t]}". Each has 4 options with zero to four correct. Check every calculation. Do not repeat these: ${JSON.stringify(Q.filter(q=>q[0]==t).map(q=>q[1]))}. Reply with only a JSON array of {"question":string,"options":[4 strings],"correct":[indices 0-3],"why":string,"mixup":string,"hint":string (a nudge that includes any formula needed, without revealing or ruling out any option or giving the result),"wrong":[one short reason per incorrect option, in option order]}.`);
+let n=0;(Array.isArray(res)?res:[]).forEach(o=>{if(!o||!o.question||!Array.isArray(o.options)||o.options.length!=4||!Array.isArray(o.correct))return;
+const c=[...new Set(o.correct)].filter(k=>[0,1,2,3].includes(k)).sort();
+const x={q:[t,esc(o.question),o.options.map(esc),c.join(''),esc(o.why||''),esc(o.mixup||''),esc(o.hint||'')],w:[0,1,2,3].filter(k=>!c.includes(k)).map((k,j)=>esc(o.wrong?.[j]||'Not correct.'))};
+D.extra.push(x);add(x);n++});save();
+$('gm').textContent=n?`Added ${n} questions. They are in flashcards now and in your next flight.`:'No usable questions came back. Try again.';
+if(view=='cards')cards()}
+catch(e){$('gm').textContent='Could not generate right now. Try again in a moment.'}
+$('gb').disabled=false}})();
+start();
+</script></body></html>
